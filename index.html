@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hán Ngữ H5 - Bài 5: 最好的教育 (Nền giáo dục tốt nhất)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #d9381e;
+            --primary-light: #fdf2f0;
+            --primary-dark: #a8240f;
+            --secondary: #1e6091;
+            --bg: #f8f9fa;
+            --surface: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --radius: 14px;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        .hanzi {
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+
+        /* Header & Nav */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #b52b14 100%);
+            color: white;
+            padding: 28px 20px 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(217, 56, 30, 0.2);
+        }
+
+        header .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 4px;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: var(--surface);
+            padding: 12px 16px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .tab-btn {
+            border: none;
+            background: transparent;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tab-btn:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1100px;
+            margin: 28px auto;
+            padding: 0 18px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Section 1: Story & Intro */
+        .intro-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .intro-card h2 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.35rem;
+        }
+
+        .pinyin-text {
+            color: var(--secondary);
+            font-size: 0.92rem;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .vi-text {
+            color: var(--text-muted);
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .step-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            position: relative;
+            border-top: 4px solid var(--secondary);
+        }
+
+        .step-num {
+            position: absolute;
+            top: -14px;
+            left: 18px;
+            background: var(--secondary);
+            color: white;
+            padding: 2px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .step-card h3 {
+            margin-top: 6px;
+            margin-bottom: 10px;
+            color: var(--text-main);
+            font-size: 1.1rem;
+        }
+
+        /* Section 2: Vocabulary */
+        .controls-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 240px;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .search-box:focus {
+            border-color: var(--primary);
+        }
+
+        .group-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .filter-chip {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .filter-chip.active, .filter-chip:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 18px;
+        }
+
+        .vocab-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .vocab-card:hover {
+            transform: translateY(-3px);
+            border-color: #fca5a5;
+        }
+
+        .vocab-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px dashed var(--border);
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+        }
+
+        .word-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .word-pinyin {
+            font-size: 1rem;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .word-pos {
+            background: #f3f4f6;
+            color: #4b5563;
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .word-meaning {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 10px;
+            color: #111827;
+        }
+
+        .word-collocation {
+            background: #f8fafc;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            margin-bottom: 12px;
+            border-left: 3px solid var(--warning);
+        }
+
+        .word-example {
+            font-size: 0.92rem;
+            background: var(--primary-light);
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .word-tip {
+            font-size: 0.82rem;
+            color: #059669;
+            background: #ecfdf5;
+            padding: 6px 10px;
+            border-radius: 6px;
+        }
+
+        .speak-btn {
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        .speak-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Section 3: Grammar */
+        .grammar-box {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        .grammar-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .grammar-formula {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e40af;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 14px;
+        }
+
+        .example-list {
+            display: grid;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .ex-item {
+            padding: 12px 16px;
+            border-left: 3px solid var(--secondary);
+            background: #f9fafb;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .practice-area {
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px dashed var(--border);
+        }
+
+        .practice-item {
+            margin-bottom: 12px;
+        }
+
+        .ans-toggle {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+
+        .ans-reveal {
+            display: none;
+            margin-top: 6px;
+            padding: 8px 12px;
+            background: #ecfdf5;
+            border-radius: 6px;
+            color: #065f46;
+            font-size: 0.92rem;
+        }
+
+        /* Section 4: Games */
+        .game-selector {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .game-mode-btn {
+            flex: 1;
+            min-width: 200px;
+            padding: 16px;
+            border: 2px solid var(--border);
+            background: var(--surface);
+            border-radius: var(--radius);
+            cursor: pointer;
+            text-align: left;
+            transition: 0.2s;
+        }
+
+        .game-mode-btn.active {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .game-mode-btn h4 {
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .game-stage {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 28px;
+            box-shadow: var(--shadow);
+            min-height: 360px;
+        }
+
+        /* Flashcard */
+        .flashcard-wrapper {
+            perspective: 1000px;
+            max-width: 440px;
+            height: 270px;
+            margin: 0 auto 24px;
+            cursor: pointer;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .flashcard-wrapper.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        .fc-front, .fc-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border: 2px solid var(--border);
+        }
+
+        .fc-front {
+            background: linear-gradient(145deg, #ffffff, #fff5f5);
+        }
+
+        .fc-back {
+            background: linear-gradient(145deg, #1e6091, #164e78);
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .fc-controls {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .btn-action {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            background: var(--primary);
+            color: white;
+            transition: 0.2s;
+        }
+
+        .btn-action:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        /* Quiz */
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .quiz-opt {
+            padding: 14px 18px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            background: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
+            transition: 0.2s;
+        }
+
+        .quiz-opt:hover:not(:disabled) {
+            border-color: var(--secondary);
+            background: #f0f9ff;
+        }
+
+        .quiz-opt.correct {
+            border-color: var(--success);
+            background: #ecfdf5;
+            color: #065f46;
+        }
+
+        .quiz-opt.wrong {
+            border-color: #ef4444;
+            background: #fef2f2;
+            color: #991b1b;
+        }
+
+        /* Matching Game */
+        .match-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .match-tile {
+            padding: 16px 12px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            cursor: pointer;
+            background: white;
+            transition: 0.2s;
+            min-height: 75px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .match-tile.selected {
+            border-color: var(--warning);
+            background: #fffbeb;
+            transform: scale(1.03);
+        }
+
+        .match-tile.matched {
+            border-color: var(--success);
+            background: #ecfdf5;
+            color: #065f46;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .match-tile.shake {
+            animation: shake 0.3s;
+            border-color: #ef4444;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+        /* Culture */
+        .culture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+        }
+
+        .culture-card {
+            background: var(--surface);
+            padding: 22px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--warning);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="badge">发展汉语 · 中级综合 (I) · 第 5 课</div>
+    <h1 class="hanzi">最好的教育</h1>
+    <p>Zuì hǎo de jiàoyù — Nền giáo dục tốt nhất (46 từ vựng · 4 trọng điểm ngữ pháp · Mini-game ôn tập)</p>
+</header>
+
+<nav class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('intro')">📖 1. Dẫn nhập & Cốt truyện</button>
+    <button class="tab-btn" onclick="switchTab('vocab')">🗂️ 2. Kho 46 Từ vựng</button>
+    <button class="tab-btn" onclick="switchTab('grammar')">📐 3. Ngữ pháp & Luyện tập</button>
+    <button class="tab-btn" onclick="switchTab('games')">🎮 4. Game Ôn tập</button>
+    <button class="tab-btn" onclick="switchTab('culture')">🏮 5. Góc Văn hóa</button>
+</nav>
+
+<div class="container">
+
+    <!-- TAB 1: INTRO & STORY -->
+    <section id="intro" class="section active">
+        <div class="intro-card">
+            <h2>💡 Đề bài: 为什么说家教是“最好的教育”？</h2>
+            <p class="pinyin-text">Wèishénme shuō jiājiào shì “zuì hǎo de jiàoyù”?</p>
+            <p class="vi-text" style="margin-bottom: 14px;">Vì sao nói giáo dục gia đình (gia giáo) là “nền giáo dục tốt nhất”?</p>
+            
+            <div style="background: #fffbeb; padding: 16px; border-radius: 10px;">
+                <p class="hanzi" style="font-size: 1.1rem; font-weight: 500;">
+                    最初的老师，是我们的父母；最重要的教育，是我们的家教。很多良好的品格和习惯是在家里培养起来的，而这一切可能比高等教育更重要。
+                </p>
+                <p class="pinyin-text" style="margin-top: 6px;">
+                    Zuìchū de lǎoshī, shì wǒmen de fùmǔ; zuì zhòngyào de jiàoyù, shì wǒmen de jiājiào. Hěn duō liánghǎo de pǐngé hé xíguàn shì zài jiālǐ péiyǎng qǐlái de, ér zhè yīqiè kěnéng bǐ gāoděng jiàoyù gèng zhòngyào.
+                </p>
+                <p class="vi-text" style="margin-top: 4px;">
+                    Người thầy đầu tiên chính là cha mẹ chúng ta; nền giáo dục quan trọng nhất chính là gia giáo. Rất nhiều phẩm chất và thói quen tốt đẹp được bồi dưỡng ngay từ trong gia đình, và tất cả những điều này có thể còn quan trọng hơn cả giáo dục đại học.
+                </p>
+            </div>
+        </div>
+
+        <h2 style="margin-bottom: 16px; color: var(--secondary);">🎬 Tóm tắt mạch truyện của Vương Cường (王强 Wáng Qiáng)</h2>
+        <div class="timeline">
+            <div class="step-card">
+                <span class="step-num">Phần 1 · 录取通知书</span>
+                <h3>Giấy báo trúng tuyển</h3>
+                <p class="hanzi">兄弟俩都收到名牌大学的录取通知书，王强借钱供弟弟上学，自己去沿海城市打工。</p>
+                <p class="pinyin-text">Xiōngdì liǎ dōu shōudào míngpái dàxué de lùqǔ tōngzhīshū, Wáng Qiáng jiè qián gōng dìdi shàngxué, zìjǐ qù yánhǎi chéngshì dǎgōng.</p>
+                <p class="vi-text">Hai anh em đều nhận được giấy báo đỗ đại học danh tiếng, Vương Cường vay tiền cho em đi học, còn mình tới thành phố ven biển làm thuê.</p>
+            </div>
+
+            <div class="step-card">
+                <span class="step-num">Phần 2 · 仓库 · 暴雨</span>
+                <h3>Nhà kho & Cơn mưa lớn</h3>
+                <p class="hanzi">在仓库缝补篷布；夜里大雨，他冲出去盖好货物，老板当场要给他加薪。</p>
+                <p class="pinyin-text">Zài cāngkù féngbǔ péngbù; yèlǐ dàyǔ, tā chōng chūqù gài hǎo huòwù, lǎobǎn dāngchǎng yào gěi tā jiā xīn.</p>
+                <p class="vi-text">Vá bạt ở nhà kho; đêm mưa to anh lao ra che chắn hàng hóa cẩn thận, ông chủ lập tức muốn tăng lương cho anh ngay tại chỗ.</p>
+            </div>
+
+            <div class="step-card">
+                <span class="step-num">Phần 3 · 当经理</span>
+                <h3>Làm quản lý</h3>
+                <p class="hanzi">老板见他老实、有责任心，让他当经理；手下起初不服，后来渐渐服了。</p>
+                <p class="pinyin-text">Lǎobǎn jiàn tā lǎoshi, yǒu zérènxīn, ràng tā dāng jīnglǐ; shǒuxià qǐchū bù fú, hòulái jiànjiàn fú le.</p>
+                <p class="vi-text">Ông chủ thấy anh thật thà, có tinh thần trách nhiệm nên cho anh làm quản lý; cấp dưới ban đầu không phục, sau dần tâm phục khẩu phục.</p>
+            </div>
+
+            <div class="step-card">
+                <span class="step-num">Phần 4 · 签约 · 回请</span>
+                <h3>Ký hợp đồng & Mời lại</h3>
+                <p class="hanzi">他和外商谈成合作；外商握着他的手，说明天就签合同，之后又回请了他。</p>
+                <p class="pinyin-text">Tā hé wàishāng tán chéng hézuò; wàishāng wòzhe tā de shǒu, shuō míngtiān jiù qiān hétong, zhīhòu yòu huíqǐng le tā.</p>
+                <p class="vi-text">Anh đàm phán hợp tác thành công với thương nhân nước ngoài; đối tác nắm chặt tay anh nói ngày mai sẽ ký hợp đồng, sau đó còn mời cơm lại anh.</p>
+            </div>
+
+            <div class="step-card">
+                <span class="step-num">Phần 5 · 最好的教育</span>
+                <h3>Nền giáo dục tốt nhất</h3>
+                <p class="hanzi">父母教他珍惜一粒米、一滴水，外商感动地为他的父母干杯。</p>
+                <p class="pinyin-text">Fùmǔ jiāo tā zhēnxī yī lì mǐ, yī dī shuǐ, wàishāng gǎndòng de wèi tā de fùmǔ gānbēi.</p>
+                <p class="vi-text">Cha mẹ dạy anh trân trọng từng hạt gạo, từng giọt nước; thương nhân nước ngoài xúc động nâng ly chúc mừng cha mẹ anh.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TAB 2: VOCABULARY -->
+    <section id="vocab" class="section">
+        <div class="controls-bar">
+            <input type="text" id="searchInput" class="search-box" placeholder="🔍 Tìm chữ Hán, Pinyin hoặc nghĩa tiếng Việt..." oninput="renderVocab()">
+            <span id="vocabCount" style="font-weight: 700; color: var(--secondary);">Hiển thị: 46 / 46 từ</span>
+        </div>
+
+        <div class="group-filters" id="groupFilters"></div>
+        <div class="vocab-grid" id="vocabGrid"></div>
+    </section>
+
+    <!-- TAB 3: GRAMMAR -->
+    <section id="grammar" class="section">
+        <!-- Grammar 1 -->
+        <div class="grammar-box">
+            <div class="grammar-title"><span>1️⃣</span> <strong>……，可毕竟……</strong></div>
+            <div class="grammar-formula">Vế 1 (Thừa nhận sự thật), 可毕竟 (kě bìjìng) + Vế 2 (Nhấn mạnh nguyên nhân/đặc điểm cốt lõi không thể bỏ qua)</div>
+            <p>Dùng nhiều trong khẩu ngữ biểu thị quan hệ chuyển ngoặt nhẹ nhàng, mang ngữ khí thông cảm hoặc nhấn mạnh thực tế căn bản ("nhưng dù sao thì...").</p>
+            <div class="example-list">
+                <div class="ex-item">
+                    <div class="hanzi"><strong>课文：</strong>不错是不错，可毕竟不是自个儿的家，人家瞧不起咱们。</div>
+                    <div class="pinyin-text">Bùcuò shì bùcuò, kě bìjìng bùshì zìgěr de jiā, rénjia qiáobuqǐ zánmen.</div>
+                    <div class="vi-text">Tốt thì tốt thật, nhưng dù sao cũng không phải nhà của mình, người ta coi thường chúng ta.</div>
+                </div>
+                <div class="ex-item">
+                    <div class="hanzi">房子小是小，可毕竟是我们自己的家，我已经很满足了。</div>
+                    <div class="pinyin-text">Fángzi xiǎo shì xiǎo, kě bìjìng shì wǒmen zìjǐ de jiā, wǒ yǐjīng hěn mǎnzú le.</div>
+                    <div class="vi-text">Nhà nhỏ thì nhỏ, nhưng dù sao cũng là nhà của chính mình, tôi đã rất hài lòng rồi.</div>
+                </div>
+            </div>
+            <div class="practice-area">
+                <strong>✍️ Luyện tập nhanh (Hoàn thành câu):</strong>
+                <div class="practice-item">
+                    <p class="hanzi">1. 虽然他学历很高，可毕竟 ____________，您还得多帮帮他。</p>
+                    <p class="pinyin-text">Suīrán tā xuélì hěn gāo, kě bìjìng ____________, nín hái děi duō bāngbang tā.</p>
+                    <button class="ans-toggle" onclick="toggleAns(this)">Xem gợi ý đáp án</button>
+                    <div class="ans-reveal"><strong>没有工作经验</strong> (méiyǒu gōngzuò jīngyàn - chưa có kinh nghiệm làm việc)</div>
+                </div>
+                <div class="practice-item">
+                    <p class="hanzi">2. 快餐方便是方便，可毕竟 ____________，你还是少吃点儿吧。</p>
+                    <p class="pinyin-text">Kuàicān fāngbiàn shì fāngbiàn, kě bìjìng ____________, nǐ háishi shǎo chī diǎnr ba.</p>
+                    <button class="ans-toggle" onclick="toggleAns(this)">Xem gợi ý đáp án</button>
+                    <div class="ans-reveal"><strong>对身体不好 / 没有营养</strong> (duì shēntǐ bù hǎo - không tốt cho sức khỏe)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grammar 2 -->
+        <div class="grammar-box">
+            <div class="grammar-title"><span>2️⃣</span> <strong>怎么 V 也 V 不 + C (Bổ ngữ kết quả / xu hướng)</strong></div>
+            <div class="grammar-formula">怎么 (zěnme) + Động từ + 也 (yě) + Động từ + 不 (bù) + Bổ ngữ</div>
+            <p>Nhấn mạnh sự phủ định đối với một hành vi hoặc kết quả nào đó; “怎么” biểu thị “dùng hết mọi cách/sức lực nhưng vẫn không thể...”.</p>
+            <div class="example-list">
+                <div class="ex-item">
+                    <div class="hanzi"><strong>课文：</strong>亲戚怎么劝也劝不住他，气得骂他是笨蛋。</div>
+                    <div class="pinyin-text">Qīnqi zěnme quàn yě quàn bu zhù tā, qì de mà tā shì bèndàn.</div>
+                    <div class="vi-text">Họ hàng khuyên thế nào cũng không cản nổi anh ấy, tức đến mức mắng anh ấy là đồ ngốc.</div>
+                </div>
+                <div class="ex-item">
+                    <div class="hanzi">书法太难学了，我怎么学也学不会。</div>
+                    <div class="pinyin-text">Shūfǎ tài nán xué le, wǒ zěnme xué yě xué bu huì.</div>
+                    <div class="vi-text">Thư pháp khó học quá, tôi học thế nào cũng không biết làm.</div>
+                </div>
+            </div>
+            <div class="practice-area">
+                <strong>✍️ Luyện tập nhanh (Dùng từ gợi ý đặt câu):</strong>
+                <div class="practice-item">
+                    <p class="hanzi">1. 饭菜 / 多 / 吃 / 完</p>
+                    <button class="ans-toggle" onclick="toggleAns(this)">Xem gợi ý đáp án</button>
+                    <div class="ans-reveal">饭菜太多了，我们<strong>怎么吃也吃不完</strong>。(Fàncài tài duō le, wǒmen zěnme chī yě chī bu wán. - Đồ ăn nhiều quá, chúng tôi ăn thế nào cũng không hết.)</div>
+                </div>
+                <div class="practice-item">
+                    <p class="hanzi">2. 锁 / 坏了 / 打 / 开</p>
+                    <button class="ans-toggle" onclick="toggleAns(this)">Xem gợi ý đáp án</button>
+                    <div class="ans-reveal">锁坏了，我<strong>怎么打也打不开</strong>。(Suǒ huài le, wǒ zěnme dǎ yě dǎ bu kāi. - Khóa hỏng rồi, tôi mở thế nào cũng không ra.)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grammar 3 -->
+        <div class="grammar-box">
+            <div class="grammar-title"><span>3️⃣</span> <strong>V 着 V 着，……</strong></div>
+            <div class="grammar-formula">V + 着 (zhe) + V + 着 (zhe)，+ Hành động / Trạng thái mới xuất hiện</div>
+            <p>Biểu thị trong quá trình một động tác hoặc trạng thái đang tiếp diễn thì xuất hiện một động tác/trạng thái khác. Động từ thường là 2 âm tiết giống nhau (hoặc 2 động từ đơn âm tiết khác nhau như 说着笑着).</p>
+            <div class="example-list">
+                <div class="ex-item">
+                    <div class="hanzi"><strong>课文：</strong>聊着聊着，话题转到王强的学历上。</div>
+                    <div class="pinyin-text">Liáozhe liáozhe, huàtí zhuǎndào Wáng Qiáng de xuélì shàng.</div>
+                    <div class="vi-text">Đang trò chuyện thì chủ đề chuyển sang trình độ học vấn của Vương Cường.</div>
+                </div>
+                <div class="ex-item">
+                    <div class="hanzi">她走着走着，忽然看到一辆车向自己开过来。</div>
+                    <div class="pinyin-text">Tā zǒuzhe zǒuzhe, hūrán kàndào yī liàng chē xiàng zìjǐ kāi guòlái.</div>
+                    <div class="vi-text">Cô ấy đang đi thì bỗng nhiên nhìn thấy một chiếc xe lao về phía mình.</div>
+                </div>
+            </div>
+            <div class="practice-area">
+                <strong>✍️ Luyện tập nhanh:</strong>
+                <div class="practice-item">
+                    <p class="hanzi">1. 雨下着下着，____________。</p>
+                    <p class="pinyin-text">Yǔ xiàzhe xiàzhe, ____________.</p>
+                    <button class="ans-toggle" onclick="toggleAns(this)">Xem gợi ý đáp án</button>
+                    <div class="ans-reveal"><strong>就停了 / 变大了</strong> (jiù tíng le - thì tạnh / lớn dần lên)</div>
+                </div>
+                <div class="practice-item">
+                    <p class="hanzi">2. 孩子们 ____________，突然上课铃响了。(V₁着V₂着)</p>
+                    <p class="pinyin-text">Háizimen ____________, tūrán shàngkè líng xiǎng le.</p>
+                    <button class="ans-toggle" onclick="toggleAns(this)">Xem gợi ý đáp án</button>
+                    <div class="ans-reveal"><strong>说着笑着 / 唱着跳着</strong> (shuōzhe xiàozhe - đang nói cười / hát múa)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grammar 4 -->
+        <div class="grammar-box">
+            <div class="grammar-title"><span>4️⃣</span> <strong>无论／不论……，都……</strong></div>
+            <div class="grammar-formula">无论 / 不论 (wúlùn / bùlùn) + Điều kiện (A 还是 B / Đại từ nghi vấn)，都 / 也 (dōu / yě) + Kết quả không đổi</div>
+            <p>Biểu thị trong bất kỳ điều kiện nào thì kết luận hay kết quả cũng không thay đổi. Thường dùng trong văn viết; khẩu ngữ dùng <strong>不管……，都……</strong>.</p>
+            <div class="example-list">
+                <div class="ex-item">
+                    <div class="hanzi"><strong>课文：</strong>做事无论大小，都要尽到自己的责任。</div>
+                    <div class="pinyin-text">Zuòshì wúlùn dàxiǎo, dōu yào jìndào zìjǐ de zérèn.</div>
+                    <div class="vi-text">Làm việc bất kể lớn hay nhỏ, đều phải làm tròn trách nhiệm của mình.</div>
+                </div>
+                <div class="ex-item">
+                    <div class="hanzi">无论走到哪儿，我都不会忘记自己的祖国和亲人。</div>
+                    <div class="pinyin-text">Wúlùn zǒudào nǎr, wǒ dōu bù huì wàngjì zìjǐ de zǔguó hé qīnrén.</div>
+                    <div class="vi-text">Bất kể đi đến đâu, tôi cũng sẽ không quên tổ quốc và người thân của mình.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TAB 4: MINI GAMES -->
+    <section id="games" class="section">
+        <div class="game-selector">
+            <button class="game-mode-btn active" onclick="selectGame('flashcard', this)">
+                <h4>🃏 Game 1: Lật thẻ Flashcard</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Ôn 46 từ vựng kèm Pinyin & ví dụ thực tế</p>
+            </button>
+            <button class="game-mode-btn" onclick="selectGame('quiz', this)">
+                <h4>🎯 Game 2: Trắc nghiệm Từ & Ngữ pháp</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Chọn đáp án đúng & phân biệt từ gần nghĩa</p>
+            </button>
+            <button class="game-mode-btn" onclick="selectGame('match', this)">
+                <h4>🧩 Game 3: Nối cặp Siêu tốc</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Ghép chữ Hán với Pinyin & Nghĩa tiếng Việt</p>
+            </button>
+        </div>
+
+        <div class="game-stage" id="gameStage"></div>
+    </section>
+
+    <!-- TAB 5: CULTURE -->
+    <section id="culture" class="section">
+        <h2 style="margin-bottom: 18px; color: var(--primary);">🏮 文化角 · Góc Văn hóa Trung Hoa</h2>
+        <div class="culture-grid">
+            <div class="culture-card">
+                <h3 class="hanzi" style="color: var(--primary); margin-bottom: 8px;">1. 家教 (Jiājiào) — Gia giáo</h3>
+                <p class="hanzi" style="margin-bottom: 6px;">家庭教育是一生中最重要的教育；良好的品格和习惯，大多是在家里培养出来的。</p>
+                <p class="pinyin-text">Jiātíng jiàoyù shì yīshēng zhōng zuì zhòngyào de jiàoyù; liánghǎo de pǐngé hé xíguàn, dàduō shì zài jiālǐ péiyǎng qǐlái de.</p>
+                <p class="vi-text">Giáo dục gia đình là nền giáo dục quan trọng nhất cuộc đời; phẩm chất và thói quen tốt đẹp phần lớn được bồi dưỡng từ trong gia đình.</p>
+            </div>
+
+            <div class="culture-card">
+                <h3 class="hanzi" style="color: var(--primary); margin-bottom: 8px;">2. 回请 (Huíqǐng) — Mời lại</h3>
+                <p class="hanzi" style="margin-bottom: 6px;">别人请了客，自己也要找机会回请，既是礼貌，也是维系关系的方式。</p>
+                <p class="pinyin-text">Biérén qǐng le kè, zìjǐ yě yào zhǎo jīhuì huíqǐng, jì shì lǐmào, yě shì wéixì guānxì de fāngshì.</p>
+                <p class="vi-text">Người khác đã mời khách, bản thân cũng cần tìm cơ hội mời lại, vừa là phép lịch sự, vừa là cách duy trì mối quan hệ.</p>
+            </div>
+
+            <div class="culture-card">
+                <h3 class="hanzi" style="color: var(--primary); margin-bottom: 8px;">3. 端起酒杯 (Duānqǐ jiǔbēi) — Nâng ly chúc rượu</h3>
+                <p class="hanzi" style="margin-bottom: 6px;">宴席上端起酒杯致辞、敬酒，是表达敬意与祝福的常见做法。</p>
+                <p class="pinyin-text">Yànxí shàng duānqǐ jiǔbēi zhìcí, jìngjiǔ, shì biǎodá jìngyì yǔ zhùfú de chángjiàn zuòfǎ.</p>
+                <p class="vi-text">Trên bàn tiệc nâng ly phát biểu, chúc rượu là cách làm phổ biến để bày tỏ lòng kính trọng và lời chúc phúc.</p>
+            </div>
+
+            <div class="culture-card">
+                <h3 class="hanzi" style="color: var(--primary); margin-bottom: 8px;">4. 签约与用餐 — Ký kết & Dùng bữa</h3>
+                <p class="hanzi" style="margin-bottom: 6px;">商务合作中，签约前后常安排用餐，融洽的气氛有助于进一步合作。</p>
+                <p class="pinyin-text">Shāngwù hézuò zhōng, qiānyuē qiánhòu cháng ānpái yòngcān, róngqià de qìfēn yǒuzhù yú jìnyībù hézuò.</p>
+                <p class="vi-text">Trong hợp tác thương mại, trước hoặc sau khi ký kết thường sắp xếp dùng bữa, bầu không khí hòa hợp giúp thúc đẩy hợp tác sâu rộng hơn.</p>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script>
+// Dữ liệu đầy đủ 46 từ vựng Bài 5 (Hán - Pinyin - Từ loại - Nghĩa Việt - Kết hợp - Ví dụ - Mẹo phân biệt)
+const vocabData = [
+    // Nhóm 1: Giáo dục · Học vấn (4 từ)
+    { id: 1, group: "Giáo dục · Học vấn", hanzi: "录取", pinyin: "lùqǔ", pos: "动", meaning: "tuyển chọn, nhận vào (học/làm)", collocation: "录取名单 / 被……录取 / 录取通知书", exHanzi: "他终于被北京大学录取了。", exPinyin: "Tā zhōngyú bèi Běijīng Dàxué lùqǔ le.", exVi: "Cuối cùng anh ấy cũng được Đại học Bắc Kinh nhận.", tip: "录取 (nhà trường chọn) ≠ 考上 (thí sinh thi đỗ)." },
+    { id: 2, group: "Giáo dục · Học vấn", hanzi: "通知书", pinyin: "tōngzhīshū", pos: "名", meaning: "giấy báo, giấy thông báo", collocation: "录取通知书 / 入职通知书 / 收到通知书", exHanzi: "我今天收到了大学的录取通知书。", exPinyin: "Wǒ jīntiān shōudào le dàxué de lùqǔ tōngzhīshū.", exVi: "Hôm nay tôi nhận được giấy báo trúng tuyển của trường đại học.", tip: "通知书 là văn bản cụ thể gửi cá nhân ≠ 公告 (thông báo dán công khai)." },
+    { id: 23, group: "Giáo dục · Học vấn", hanzi: "高等教育", pinyin: "gāoděng jiàoyù", pos: "名", meaning: "giáo dục đại học (bậc cao)", collocation: "接受高等教育 / 发展高等教育", exHanzi: "她梦想去国外接受高等教育。", exPinyin: "Tā mèngxiǎng qù guówài jiēshòu gāoděng jiàoyù.", exVi: "Cô ấy mơ ước được ra nước ngoài học đại học.", tip: "高等教育 (đại học trở lên) ≠ 基础教育 (phổ thông)." },
+    { id: 40, group: "Giáo dục · Học vấn", hanzi: "学历", pinyin: "xuélì", pos: "名", meaning: "trình độ học vấn", collocation: "学历高 / 最高学历 / 学历证明", exHanzi: "学历并不能决定一切，能力才最重要。", exPinyin: "Xuélì bìng bù néng juédìng yīqiè, nénglì cái zuì zhòngyào.", exVi: "Bằng cấp không quyết định tất cả, năng lực mới quan trọng nhất.", tip: "学历 (cấp bậc học: cử nhân, thạc sĩ) ≠ 学位 (học vị)." },
+
+    // Nhóm 2: Công sở · Hợp tác (7 từ)
+    { id: 19, group: "Công sở · Hợp tác", hanzi: "加薪", pinyin: "jiā xīn", pos: "动宾", meaning: "tăng lương", collocation: "给+人+加薪 / 申请加薪 / 获得加薪", exHanzi: "老板决定给他加薪百分之十。", exPinyin: "Lǎobǎn juédìng gěi tā jiā xīn bǎifēnzhī shí.", exVi: "Ông chủ quyết định tăng lương 10% cho anh ấy.", tip: "Động từ ly hợp: không mang tân ngữ trực tiếp phía sau (dùng 给某人加薪)." },
+    { id: 21, group: "Công sở · Hợp tác", hanzi: "责任心", pinyin: "zérènxīn", pos: "名", meaning: "tinh thần trách nhiệm", collocation: "有责任心 / 缺乏责任心 / 责任心强", exHanzi: "做什么工作都需要有责任心。", exPinyin: "Zuò shénme gōngzuò dōu xūyào yǒu zérènxīn.", exVi: "Làm công việc gì cũng cần có tinh thần trách nhiệm.", tip: "有责任心 (thái độ có trách nhiệm) ≠ 承担责任 (gánh vác trách nhiệm)." },
+    { id: 22, group: "Công sở · Hợp tác", hanzi: "手下", pinyin: "shǒuxià", pos: "名", meaning: "cấp dưới, người dưới quyền", collocation: "手下的员工 / 得力手下 / 手下留情", exHanzi: "他手下的员工都很服他。", exPinyin: "Tā shǒuxià de yuángōng dōu hěn fú tā.", exVi: "Nhân viên dưới quyền anh ấy đều rất nể phục anh ấy.", tip: "手下 (khẩu ngữ) ≠ 下属 (cơ quan, trang trọng)." },
+    { id: 25, group: "Công sở · Hợp tác", hanzi: "外商", pinyin: "wàishāng", pos: "名", meaning: "thương nhân nước ngoài", collocation: "外商投资 / 接待外商 / 外商企业", exHanzi: "越来越多的外商来这座城市投资。", exPinyin: "Yuèláiyuè duō de wàishāng lái zhè zuò chéngshì tóuzī.", exVi: "Ngày càng nhiều doanh nhân nước ngoài đến đầu tư tại thành phố này.", tip: "外商 (người/doanh nghiệp) ≠ 外资 (vốn đầu tư nước ngoài)." },
+    { id: 26, group: "Công sở · Hợp tác", hanzi: "发展", pinyin: "fāzhǎn", pos: "动/名", meaning: "phát triển", collocation: "发展经济 / 快速发展 / 发展前景", exHanzi: "国家的经济正在快速发展。", exPinyin: "Guójiā de jīngjì zhèngzài kuàisù fāzhǎn.", exVi: "Nền kinh tế quốc gia đang phát triển nhanh chóng.", tip: "Thành tích học tập tiến bộ dùng 进步, không dùng 发展." },
+    { id: 27, group: "Công sở · Hợp tác", hanzi: "合作", pinyin: "hézuò", pos: "动/名", meaning: "hợp tác", collocation: "与……合作 / 合作伙伴 / 合作共赢", exHanzi: "这两家公司已经合作好几年了。", exPinyin: "Zhè liǎng jiā gōngsī yǐjīng hézuò hǎojǐ nián le.", exVi: "Hai công ty này đã hợp tác với nhau mấy năm nay rồi.", tip: "合作 dùng cho công việc/dự án lớn, không dùng cho việc vặt hằng ngày." },
+    { id: 30, group: "Công sở · Hợp tác", hanzi: "助手", pinyin: "zhùshǒu", pos: "名", meaning: "trợ thủ, trợ lý", collocation: "得力助手 / 语音助手 / 教授的助手", exHanzi: "他是教授的助手，负责做实验。", exPinyin: "Tā shì jiàoshòu de zhùshǒu, fùzé zuò shíyàn.", exVi: "Anh ấy là trợ lý của giáo sư, phụ trách làm thí nghiệm.", tip: "助手 (người hỗ trợ / công cụ AI) ≠ 助理 (chức danh hành chính)." },
+
+    // Nhóm 3: Thương mại · Ký kết (6 từ)
+    { id: 32, group: "Thương mại · Ký kết", hanzi: "握", pinyin: "wò", pos: "动", meaning: "nắm, cầm, bắt (tay)", collocation: "握手 / 握住机会 / 紧握", exHanzi: "两个人紧紧地握了握手。", exPinyin: "Liǎng gè rén jǐnjǐn de wò le wò shǒu.", exVi: "Hai người bắt tay nhau thật chặt.", tip: "握 (nắm chặt giữ lấy) ≠ 拿 (cầm/lấy thông thường)." },
+    { id: 33, group: "Thương mại · Ký kết", hanzi: "签", pinyin: "qiān", pos: "动", meaning: "ký (tên, hợp đồng)", collocation: "签字 / 签名 / 签合同 / 签收", exHanzi: "签合同之前，一定要仔细阅读所有条款。", exPinyin: "Qiān hétong zhīqián, yīdìng yào zǐxì yuèdú suǒyǒu tiáokuǎn.", exVi: "Trước khi ký hợp đồng, nhất định phải đọc kỹ mọi điều khoản.", tip: "签 + 字/合同; 签约 không mang tân ngữ trực tiếp phía sau." },
+    { id: 34, group: "Thương mại · Ký kết", hanzi: "合同", pinyin: "hétong", pos: "名", meaning: "hợp đồng", collocation: "签合同 / 劳动合同 / 履行合同", exHanzi: "他和公司签了三年的劳动合同。", exPinyin: "Tā hé gōngsī qiān le sān nián de láodòng hétong.", exVi: "Anh ấy đã ký hợp đồng lao động 3 năm với công ty.", tip: "合同 (có tính pháp lý kinh tế/lao động) ≠ 协议 (thỏa thuận chung)." },
+    { id: 35, group: "Thương mại · Ký kết", hanzi: "回请", pinyin: "huíqǐng", pos: "动", meaning: "mời lại (đáp lễ bữa ăn)", collocation: "回请客户 / 回请朋友 / 改天回请", exHanzi: "他请我吃了饭，下次我一定回请。", exPinyin: "Tā qǐng wǒ chī le fàn, xià cì wǒ yīdìng huíqǐng.", exVi: "Anh ấy mời tôi ăn cơm, lần sau tôi nhất định mời lại.", tip: "回请 (mời ăn đáp lễ) ≠ 还礼 (tặng quà đáp lễ)." },
+    { id: 36, group: "Thương mại · Ký kết", hanzi: "签约", pinyin: "qiān yuē", pos: "动", meaning: "ký kết (hợp đồng)", collocation: "正式签约 / 签约仪式 / 与……签约", exHanzi: "两家公司今天正式签约。", exPinyin: "Liǎng jiā gōngsī jīntiān zhèngshì qiānyuē.", exVi: "Hai công ty hôm nay chính thức ký kết hợp đồng.", tip: "Không nói 签约一份合同, phải nói 签订一份合同." },
+    { id: 37, group: "Thương mại · Ký kết", hanzi: "用餐", pinyin: "yòng cān", pos: "动", meaning: "dùng bữa (lịch sự)", collocation: "安排用餐 / 用餐时间 / 用餐礼仪", exHanzi: "请各位客人入座用餐。", exPinyin: "Qǐng gèwèi kèrén rùzuò yòngcān.", exVi: "Mời quý khách ngồi vào bàn dùng bữa.", tip: "用餐 (trang trọng, tiếp khách) ≠ 吃饭 (khẩu ngữ thân mật)." },
+
+    // Nhóm 4: Phẩm hạnh · Thái độ (5 từ)
+    { id: 13, group: "Phẩm hạnh · Thái độ", hanzi: "劝", pinyin: "quàn", pos: "动", meaning: "khuyên, khuyên nhủ", collocation: "劝+人+别…… / 劝说 / 劝不住", exHanzi: "老师劝我们考试前不要太紧张。", exPinyin: "Lǎoshī quàn wǒmen kǎoshì qián bùyào tài jǐnzhāng.", exVi: "Thầy giáo khuyên chúng tôi đừng quá căng thẳng trước kỳ thi.", tip: "劝 + Người + Nội dung khuyên trực tiếp." },
+    { id: 20, group: "Phẩm hạnh · Thái độ", hanzi: "老实", pinyin: "lǎoshi", pos: "形", meaning: "thật thà, ngoan ngoãn", collocation: "为人老实 / 老老实实 / 老实人", exHanzi: "他为人老实，从不说谎。", exPinyin: "Tā wéirén lǎoshi, cóng bù shuōhuǎng.", exVi: "Anh ấy là người thật thà, chưa bao giờ nói dối.", tip: "老实 (thật thà,守规矩) ≠ 热心 (nhiệt tình)." },
+    { id: 24, group: "Phẩm hạnh · Thái độ", hanzi: "服", pinyin: "fú", pos: "动", meaning: "phục, tâm phục, uống (thuốc)", collocation: "心服口服 / 不服 / 服从命令 / 服药", exHanzi: "比赛输了，我心服口服。", exPinyin: "Bǐsài shū le, wǒ xīnfú-kǒufú.", exVi: "Thua trận rồi, tôi tâm phục khẩu phục.", tip: "佩服 (khâm phục tài năng) ≠ 服从 (phục tùng mệnh lệnh)." },
+    { id: 31, group: "Phẩm hạnh · Thái độ", hanzi: "生怕", pinyin: "shēngpà", pos: "动", meaning: "sợ rằng, chỉ sợ (nên làm rất cẩn thận)", collocation: "生怕吵醒 / 生怕迟到 / 生怕被……", exHanzi: "她走路特别轻，生怕吵醒熟睡的宝宝。", exPinyin: "Tā zǒulù tèbié qīng, shēngpà chǎoxǐng shúshuì de bǎobao.", exVi: "Cô ấy đi rất nhẹ nhàng, sợ đánh thức em bé đang ngủ say.", tip: "Sau 生怕 phải là cụm động từ/mệnh đề, không đi trực tiếp với danh từ." },
+    { id: 41, group: "Phẩm hạnh · Thái độ", hanzi: "珍惜", pinyin: "zhēnxī", pos: "动", meaning: "trân trọng, quý trọng", collocation: "珍惜时间 / 珍惜机会 / 珍惜粮食", exHanzi: "这个机会来之不易，你要好好珍惜。", exPinyin: "Zhège jīhuì láizhībùyì, nǐ yào hǎohǎo zhēnxī.", exVi: "Cơ hội này không dễ có được, bạn hãy trân trọng.", tip: "珍惜 (thời gian, cơ hội, tình cảm) ≠ 爱惜 (bảo vệ đồ vật, sức khỏe)." },
+
+    // Nhóm 5: Việc nhà · Kho bãi (8 từ)
+    { id: 7, group: "Việc nhà · Kho bãi", hanzi: "仓库", pinyin: "cāngkù", pos: "名", meaning: "nhà kho, kho hàng", collocation: "仓库管理员 / 存放在仓库里", exHanzi: "所有的货物都存放在仓库里了。", exPinyin: "Suǒyǒu de huòwù dōu cúnfàng zài cāngkù lǐ le.", exVi: "Tất cả hàng hóa đều đã được cất trong kho.", tip: "Đồ cá nhân gửi ở trạm dùng 寄存, không dùng 仓库." },
+    { id: 8, group: "Việc nhà · Kho bãi", hanzi: "缝补", pinyin: "féngbǔ", pos: "动", meaning: "khâu vá, vá víu", collocation: "缝补衣服 / 缝补篷布 / 缝缝补补", exHanzi: "奶奶正在帮我缝补破了的衣服。", exPinyin: "Nǎinai zhèngzài bāng wǒ féngbǔ pò le de yīfu.", exVi: "Bà đang giúp tôi vá lại chiếc áo bị rách.", tip: "缝补 (vá bằng kim chỉ) ≠ 修补 (sửa chữa đường sá, quan hệ)." },
+    { id: 9, group: "Việc nhà · Kho bãi", hanzi: "篷布", pinyin: "péngbù", pos: "名", meaning: "tấm bạt (che hàng, chống mưa)", collocation: "盖篷布 / 防水篷布 / 掀开篷布", exHanzi: "快要下雨了，赶紧把篷布盖上！", exPinyin: "Kuài yào xiàyǔ le, gǎnjǐn bǎ péngbù gàishàng!", exVi: "Sắp mưa rồi, mau phủ bạt lên đi!", tip: "篷布 (bạt che hàng) ≠ 帆布 (vải bố may balo, giày)." },
+    { id: 10, group: "Việc nhà · Kho bãi", hanzi: "丢弃", pinyin: "diūqì", pos: "动", meaning: "vứt bỏ, bỏ rơi", collocation: "丢弃垃圾 / 随意丢弃 / 丢弃原则", exHanzi: "请不要随意丢弃垃圾。", exPinyin: "Qǐng bùyào suíyì diūqì lājī.", exVi: "Xin đừng vứt rác bừa bãi.", tip: "丢弃 (vứt bỏ đồ không cần) ≠ 扔 (ném bóng/vứt đồ cụ thể)." },
+    { id: 11, group: "Việc nhà · Kho bãi", hanzi: "碎", pinyin: "suì", pos: "形/动", meaning: "vỡ vụn, nát vụn", collocation: "摔碎 / 打碎 / 碎片 / 琐碎", exHanzi: "他一不小心把杯子打碎了。", exPinyin: "Tā yī bù xiǎoxīn bǎ bēizi dǎsuì le.", exVi: "Cậu ấy vô ý làm vỡ cái cốc.", tip: "碎 (vỡ thành nhiều mảnh nhỏ) ≠ 裂 (nứt thành khe)." },
+    { id: 12, group: "Việc nhà · Kho bãi", hanzi: "捡", pinyin: "jiǎn", pos: "动", meaning: "nhặt, lượm", collocation: "捡到 / 捡起来 / 捡便宜", exHanzi: "他在地上捡到了一枚硬币。", exPinyin: "Tā zài dìshàng jiǎndào le yī méi yìngbì.", exVi: "Anh ấy nhặt được một đồng xu dưới đất.", tip: "捡 (nhặt dưới đất) ≠ 挑 (chọn lựa)." },
+    { id: 15, group: "Việc nhà · Kho bãi", hanzi: "掀", pinyin: "xiān", pos: "动", meaning: "vén, lật, hất tung", collocation: "掀开 / 掀被子 / 掀起热潮", exHanzi: "她轻轻一掀，门帘就打开了。", exPinyin: "Tā qīngqīng yī xiān, ménlián jiù dǎkāi le.", exVi: "Cô ấy khẽ vén một cái, tấm rèm cửa liền mở ra.", tip: "掀 (vén rèm/chăn) ≠ 翻 (lật trang sách)." },
+    { id: 16, group: "Việc nhà · Kho bãi", hanzi: "盖", pinyin: "gài", pos: "动/名", meaning: "đậy, che, phủ; xây (nhà); nắp", collocation: "盖住 / 盖被子 / 盖房子 / 盖章", exHanzi: "天冷了，记得把被子盖好。", exPinyin: "Tiān lěng le, jìde bǎ bèizi gàihǎo.", exVi: "Trời lạnh rồi, nhớ đắp chăn cho kín.", tip: "盖 (che phủ/xây nhà) ≠ 遮 (che ánh nắng/tầm nhìn)." },
+
+    // Nhóm 6: Ngoài trời · Lượng từ (4 từ)
+    { id: 14, group: "Ngoài trời · Lượng từ", hanzi: "露天", pinyin: "lùtiān", pos: "名", meaning: "ngoài trời, lộ thiên (không mái che)", collocation: "露天电影院 / 露天市场 / 在露天", exHanzi: "我们昨晚在露天电影院看了一场电影。", exPinyin: "Wǒmen zuówǎn zài lùtiān diànyǐngyuàn kàn le yī chǎng diànyǐng.", exVi: "Tối qua chúng tôi xem phim ở rạp chiếu ngoài trời.", tip: "Dùng 在露天, không nói 在露天里." },
+    { id: 17, group: "Ngoài trời · Lượng từ", hanzi: "淋", pinyin: "lín", pos: "动", meaning: "dầm (mưa), bị ướt", collocation: "淋雨 / 被雨淋湿 / 淋透", exHanzi: "他在回家的路上被雨淋湿了。", exPinyin: "Tā zài huíjiā de lùshàng bèi yǔ línshī le.", exVi: "Trên đường về nhà, anh ấy bị mưa làm ướt.", tip: "淋 (bị mưa rơi trúng) ≠ 浇 (chủ động tưới cây)." },
+    { id: 42, group: "Ngoài trời · Lượng từ", hanzi: "粒", pinyin: "lì", pos: "量", meaning: "hạt, viên (vật nhỏ dạng hạt)", collocation: "一粒米 / 一粒沙 / 一粒药", exHanzi: "农民珍惜每一粒粮食。", exPinyin: "Nóngmín zhēnxī měi yī lì liángshi.", exVi: "Nông dân trân quý từng hạt lương thực.", tip: "粒 (hạt rất nhỏ: gạo, cát) ≠ 颗 (vật tròn: sao, ngọc)." },
+    { id: 43, group: "Ngoài trời · Lượng từ", hanzi: "滴", pinyin: "dī", pos: "动/量", meaning: "giọt; nhỏ giọt", collocation: "一滴水 / 一滴眼泪 / 滴眼药水", exHanzi: "水滴石穿，成功来自一点一滴的积累。", exPinyin: "Shuǐdī-shíchuān, chénggōng láizì yīdiǎn-yīdī de jīlěi.", exVi: "Nước chảy đá mòn, thành công đến từ sự tích lũy từng chút một.", tip: "滴 chỉ dùng cho chất lỏng (nước, lệ, mực)." },
+
+    // Nhóm 7: Phó từ · Đại từ · Liên từ (6 từ)
+    { id: 4, group: "Phó từ · Đại từ · Liên từ", hanzi: "毕竟", pinyin: "bìjìng", pos: "副", meaning: "dù sao thì, suy cho cùng", collocation: "毕竟是…… / 可毕竟……", exHanzi: "他毕竟是个孩子，不要对他要求太高。", exPinyin: "Tā bìjìng shì gè háizi, bùyào duì tā yāoqiú tài gāo.", exVi: "Cậu ấy dù sao cũng chỉ là một đứa trẻ, đừng đòi hỏi quá cao.", tip: "毕竟 dùng trong câu trần thuật, không dùng để hỏi vặn như 到底." },
+    { id: 5, group: "Phó từ · Đại từ · Liên từ", hanzi: "自个儿", pinyin: "zìgěr", pos: "代", meaning: "tự mình, bản thân (khẩu ngữ)", collocation: "自个儿去 / 自个儿做 / 自个儿的事", exHanzi: "这件事你自个儿想办法吧。", exPinyin: "Zhè jiàn shì nǐ zìgěr xiǎng bànfǎ ba.", exVi: "Việc này bạn tự mình nghĩ cách đi nhé.", tip: "Khẩu ngữ thân mật, văn viết trang trọng phải dùng 自己 hoặc 本人." },
+    { id: 6, group: "Phó từ · Đại từ · Liên từ", hanzi: "人家", pinyin: "rénjia", pos: "代", meaning: "người ta; mình (nũng nịu)", collocation: "看人家 / 人家已经……", exHanzi: "看人家这么努力，自己也要加油啊！", exPinyin: "Kàn rénjia zhème nǔlì, zìjǐ yě yào jiāyóu a!", exVi: "Nhìn người ta cố gắng thế kia, mình cũng phải cố lên!", tip: "人家 mang sắc thái cảm xúc/so sánh ≠ 别人 (trung tính)." },
+    { id: 18, group: "Phó từ · Đại từ · Liên từ", hanzi: "当场", pinyin: "dāngchǎng", pos: "副", meaning: "ngay tại chỗ, tại hiện trường", collocation: "当场抓住 / 当场决定 / 当场承认", exHanzi: "小偷被警察当场抓住了。", exPinyin: "Xiǎotōu bèi jǐngchá dāngchǎng zhuāzhù le.", exVi: "Tên trộm bị cảnh sát bắt quả tang ngay tại chỗ.", tip: "当场 (tại hiện trường sự việc) ≠ 当时 (vào thời điểm quá khứ đó)." },
+    { id: 44, group: "Phó từ · Đại từ · Liên từ", hanzi: "无论", pinyin: "wúlùn", pos: "连", meaning: "bất kể, dù cho", collocation: "无论……都…… / 无论如何", exHanzi: "无论天气怎么样，我们都要出发。", exPinyin: "Wúlùn tiānqì zěnmeyàng, wǒmen dōu yào chūfā.", exVi: "Bất kể thời tiết thế nào, chúng ta đều phải xuất phát.", tip: "Sau 无论 phải có từ nghi vấn hoặc lựa chọn A 还是 B." },
+    { id: 45, group: "Phó từ · Đại từ · Liên từ", hanzi: "尽", pinyin: "jìn", pos: "动/副", meaning: "hết sức, làm tròn; cố gắng hết mức", collocation: "尽力 / 尽责任 / 尽快 / 尽量", exHanzi: "每个人都有义务尽到自己的责任。", exPinyin: "Měi gè rén dōu yǒu yìwù jìndào zìjǐ de zérèn.", exVi: "Mỗi người đều có nghĩa vụ làm tròn trách nhiệm của mình.", tip: "尽量 (cố gắng hết mức trong khả năng) + Động từ." },
+
+    // Nhóm 8: Đời sống · Diễn đạt (6 từ)
+    { id: 3, group: "Đời sống · Diễn đạt", hanzi: "沿海", pinyin: "yánhǎi", pos: "名", meaning: "ven biển, duyên hải", collocation: "沿海城市 / 沿海地区 / 沿海经济", exHanzi: "沿海城市的气候比较湿润。", exPinyin: "Yánhǎi chéngshì de qìhòu bǐjiào shīrùn.", exVi: "Khí hậu thành phố ven biển khá ẩm ướt.", tip: "沿海 (khu vực rộng giáp biển) ≠ 海边 (bờ biển cụ thể)." },
+    { id: 28, group: "Đời sống · Diễn đạt", hanzi: "特色", pinyin: "tèsè", pos: "名", meaning: "đặc sắc, nét riêng nổi bật", collocation: "有特色 / 地方特色 / 特色菜", exHanzi: "每座城市都有自己的特色。", exPinyin: "Měi zuò chéngshì dōu yǒu zìjǐ de tèsè.", exVi: "Mỗi thành phố đều có nét đặc sắc riêng.", tip: "特色 mang nghĩa khen ngợi (ưu điểm) ≠ 特点 (trung tính)." },
+    { id: 29, group: "Đời sống · Diễn đạt", hanzi: "剩下", pinyin: "shèngxià", pos: "动", meaning: "còn lại, thừa lại", collocation: "剩下的时间 / 只剩下……", exHanzi: "大家都走了，办公室里只剩下我一个人。", exPinyin: "Dàjiā dōu zǒu le, bàngōngshì lǐ zhǐ shèngxià wǒ yī gè rén.", exVi: "Mọi người đã về hết, văn phòng chỉ còn lại mình tôi.", tip: "Thường kết hợp với 只剩下…… hoặc 剩下的 + Danh từ." },
+    { id: 38, group: "Đời sống · Diễn đạt", hanzi: "气氛", pinyin: "qìfēn", pos: "名", meaning: "bầu không khí (cảm xúc/buổi tiệc)", collocation: "气氛热烈 / 营造气氛 / 活跃气氛", exHanzi: "他的一句玩笑，让紧张的气氛轻松了不少。", exPinyin: "Tā de yī jù wánxiào, ràng jǐnzhāng de qìfēn qīngsōng le bùshǎo.", exVi: "Câu nói đùa của anh ấy làm không khí căng thẳng dịu đi nhiều.", tip: "气氛 (không khí tại một thời điểm) ≠ 氛围 (môi trường lâu dài)." },
+    { id: 39, group: "Đời sống · Diễn đạt", hanzi: "话题", pinyin: "huàtí", pos: "名", meaning: "chủ đề, đề tài trò chuyện", collocation: "热门话题 / 共同话题 / 换个话题", exHanzi: "家庭教育一直是全社会关注的热门话题。", exPinyin: "Jiātíng jiàoyù yīzhí shì quán shèhuì guānzhù de rèmén huàtí.", exVi: "Giáo dục gia đình luôn là chủ đề nóng được cả xã hội quan tâm.", tip: "话题 (đề tài nói chuyện) ≠ 主题 (chủ đề tư tưởng tác phẩm)." },
+    { id: 46, group: "Đời sống · Diễn đạt", hanzi: "端", pinyin: "duān", pos: "动/名/形", meaning: "bưng, bê; đầu/mút; đoan chính", collocation: "端碗 / 端茶 / 端正 / 两端", exHanzi: "服务员端来了两碗汤。", exPinyin: "Fúwùyuán duānlái le liǎng wǎn tāng.", exVi: "Người phục vụ bưng lên hai bát canh.", tip: "端 (bê bằng phẳng như bát/đĩa) ≠ 捧 (nâng niu bằng hai tay)." }
+];
+
+const groups = ["Tất cả", ...new Set(vocabData.map(v => v.group))];
+let currentGroup = "Tất cả";
+
+// Navigation
+function switchTab(tabId) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    event.currentTarget.classList.add('active');
+}
+
+// Text-to-Speech (Phát âm tiếng Trung)
+function speakChinese(text) {
+    if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'zh-CN';
+        utterance.rate = 0.9;
+        window.speechSynthesis.speak(utterance);
+    } else {
+        alert("Trình duyệt của bạn chưa hỗ trợ đọc giọng nói.");
+    }
+}
+
+// Render Vocabulary Filters & Cards
+function initVocab() {
+    const filterContainer = document.getElementById('groupFilters');
+    filterContainer.innerHTML = groups.map(g => `
+        <button class="filter-chip ${g === currentGroup ? 'active' : ''}" onclick="setGroup('${g}')">${g}</button>
+    `).join('');
+    renderVocab();
+}
+
+function setGroup(group) {
+    currentGroup = group;
+    document.querySelectorAll('.filter-chip').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent === group);
+    });
+    renderVocab();
+}
+
+function renderVocab() {
+    const keyword = document.getElementById('searchInput').value.toLowerCase().trim();
+    const filtered = vocabData.filter(item => {
+        const matchGroup = currentGroup === "Tất cả" || item.group === currentGroup;
+        const matchSearch = item.hanzi.includes(keyword) || 
+                            item.pinyin.toLowerCase().includes(keyword) || 
+                            item.meaning.toLowerCase().includes(keyword);
+        return matchGroup && matchSearch;
+    });
+
+    document.getElementById('vocabCount').textContent = `Hiển thị: ${filtered.length} / ${vocabData.length} từ`;
+
+    const grid = document.getElementById('vocabGrid');
+    grid.innerHTML = filtered.map(item => `
+        <div class="vocab-card">
+            <div>
+                <div class="vocab-header">
+                    <div>
+                        <div class="word-title hanzi">${item.hanzi}</div>
+                        <div class="word-pinyin">${item.pinyin}</div>
+                    </div>
+                    <div style="display:flex; gap:8px; align-items:center;">
+                        <span class="word-pos hanzi">${item.pos}</span>
+                        <button class="speak-btn" title="Nghe phát âm" onclick="speakChinese('${item.hanzi}')">🔊</button>
+                    </div>
+                </div>
+                <div class="word-meaning">${item.meaning}</div>
+                <div class="word-collocation">
+                    <strong>Kết hợp:</strong> <span class="hanzi">${item.collocation}</span>
+                </div>
+                <div class="word-example">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span class="hanzi" style="font-weight:600;">${item.exHanzi}</span>
+                        <button class="speak-btn" style="width:26px;height:26px;font-size:0.75rem;" onclick="speakChinese('${item.exHanzi}')">🔊</button>
+                    </div>
+                    <div class="pinyin-text" style="font-size:0.82rem; margin-top:2px;">${item.exPinyin}</div>
+                    <div class="vi-text" style="font-size:0.85rem;">${item.exVi}</div>
+                </div>
+            </div>
+            <div class="word-tip">💡 ${item.tip}</div>
+        </div>
+    `).join('');
+}
+
+// Grammar Practice Toggle
+function toggleAns(btn) {
+    const ansDiv = btn.nextElementSibling;
+    const isVisible = ansDiv.style.display === 'block';
+    ansDiv.style.display = isVisible ? 'none' : 'block';
+    btn.textContent = isVisible ? 'Xem gợi ý đáp án' : 'Ẩn đáp án';
+}
+
+// ================= MINI GAMES =================
+let currentGame = 'flashcard';
+let fcIndex = 0;
+
+function selectGame(mode, btn) {
+    currentGame = mode;
+    document.querySelectorAll('.game-mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderGame();
+}
+
+function renderGame() {
+    if (currentGame === 'flashcard') renderFlashcard();
+    else if (currentGame === 'quiz') renderQuiz();
+    else if (currentGame === 'match') renderMatchGame();
+}
+
+// 1. Flashcard Game
+function renderFlashcard() {
+    const item = vocabData[fcIndex];
+    const stage = document.getElementById('gameStage');
+    stage.innerHTML = `
+        <div style="text-align:center; margin-bottom:14px; color:var(--text-muted); font-weight:600;">
+            Thẻ ${fcIndex + 1} / ${vocabData.length} — Bấm vào thẻ để lật mặt sau
+        </div>
+        <div class="flashcard-wrapper" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="fc-front">
+                    <span class="word-pos hanzi" style="margin-bottom:10px;">${item.pos}</span>
+                    <div class="hanzi" style="font-size:3rem; font-weight:700; color:var(--primary);">${item.hanzi}</div>
+                    <div style="color:var(--secondary); font-size:1.2rem; font-weight:600; margin-top:6px;">${item.pinyin}</div>
+                    <button class="speak-btn" style="margin-top:14px;" onclick="event.stopPropagation(); speakChinese('${item.hanzi}')">🔊</button>
+                </div>
+                <div class="fc-back">
+                    <div style="font-size:1.4rem; font-weight:700; margin-bottom:12px;">${item.meaning}</div>
+                    <div class="hanzi" style="font-size:1rem; background:rgba(255,255,255,0.15); padding:10px; border-radius:8px; margin-bottom:8px;">
+                        ${item.exHanzi}
+                    </div>
+                    <div style="font-size:0.85rem; opacity:0.9;">${item.exPinyin}</div>
+                    <div style="font-size:0.85rem; opacity:0.85; font-style:italic; margin-top:4px;">${item.exVi}</div>
+                </div>
+            </div>
+        </div>
+        <div class="fc-controls">
+            <button class="btn-action btn-outline" onclick="changeCard(-1)">⬅️ Trước</button>
+            <button class="btn-action btn-outline" onclick="randomCard()">🔀 Ngẫu nhiên</button>
+            <button class="btn-action" onclick="changeCard(1)">Tiếp theo ➡️</button>
+        </div>
+    `;
+}
+
+function changeCard(step) {
+    fcIndex = (fcIndex + step + vocabData.length) % vocabData.length;
+    renderFlashcard();
+}
+
+function randomCard() {
+    fcIndex = Math.floor(Math.random() * vocabData.length);
+    renderFlashcard();
+}
+
+// 2. Quiz Game (Từ vựng & Ngữ pháp)
+const quizQuestions = [
+    { q: "他终于被北京大学______了。(Cuối cùng anh ấy cũng được ĐH Bắc Kinh nhận)", opts: ["录取 (lùqǔ)", "考上 (kǎoshàng)", "招收 (zhāoshōu)", "签约 (qiānyuē)"], ans: 0, exp: "Bị động 被……录取 dùng khi chủ ngữ là thí sinh được nhà trường tuyển chọn." },
+    { q: "快要下雨了，赶紧把______盖上货物！(Sắp mưa rồi, mau phủ bạt lên hàng hóa!)", opts: ["仓库 (cāngkù)", "篷布 (péngbù)", "合同 (hétong)", "助手 (zhùshǒu)"], ans: 1, exp: "篷布 (péngbù) nghĩa là tấm bạt chống mưa che hàng." },
+    { q: "亲戚怎么劝也______他，气得骂他是笨蛋。(Họ hàng khuyên thế nào cũng không cản nổi anh ấy)", opts: ["劝不住 (quàn bu zhù)", "劝不完 (quàn bu wán)", "劝不开 (quàn bu kāi)", "劝不到 (quàn bu dào)"], ans: 0, exp: "Cấu trúc 怎么 V 也 V 不 + 住: khuyên không dừng/cản lại được." },
+    { q: "房子小是小，______是我们自己的家。(Nhà nhỏ thì nhỏ, nhưng dù sao cũng là nhà của mình)", opts: ["可毕竟 (kě bìjìng)", "无论 (wúlùn)", "当场 (dāngchǎng)", "生怕 (shēngpà)"], ans: 0, exp: "……，可毕竟…… dùng để nhấn mạnh thực tế cốt lõi không thể phủ nhận." },
+    { q: "老板见他很负责任，______决定给他加薪。(Ông chủ quyết định tăng lương ngay tại chỗ)", opts: ["当时 (dāngshí)", "当场 (dāngchǎng)", "到底 (dàodǐ)", "终于 (zhōngyú)"], ans: 1, exp: "当场 (dāngchǎng) nhấn mạnh hành động diễn ra ngay tại hiện trường/lúc đó." },
+    { q: "做事______大小，都要尽到自己的责任。(Làm việc bất kể lớn nhỏ đều phải làm tròn trách nhiệm)", opts: ["毕竟 (bìjìng)", "无论 (wúlùn)", "尽管 (jǐnguǎn)", "生怕 (shēngpà)"], ans: 1, exp: "无论 + A/B (大小)，都……: bất kể điều kiện nào thì kết quả vẫn không đổi." },
+    { q: "她走路特别轻，______吵醒熟睡的宝宝。(Cô ấy đi rất nhẹ, chỉ sợ đánh thức em bé)", opts: ["生怕 (shēngpà)", "回请 (huíqǐng)", "端正 (duānzhèng)", "服气 (fúqì)"], ans: 0, exp: "生怕 (shēngpà): rất sợ điều xấu xảy ra nên hành động vô cùng cẩn thận." },
+    { q: "上次他请我吃饭，这次我要______他。(Lần trước anh ấy mời tôi ăn cơm, lần này tôi phải mời lại)", opts: ["回请 (huíqǐng)", "还礼 (huánlǐ)", "用餐 (yòngcān)", "签约 (qiānyuē)"], ans: 0, exp: "回请 (huíqǐng): mời ăn đáp lễ sau khi được người khác mời." }
+];
+
+let qIdx = 0;
+let score = 0;
+
+function renderQuiz() {
+    const stage = document.getElementById('gameStage');
+    if (qIdx >= quizQuestions.length) {
+        stage.innerHTML = `
+            <div style="text-align:center; padding: 30px 10px;">
+                <h2 style="color:var(--primary); font-size:2rem; margin-bottom:10px;">🎉 Hoàn thành xuất sắc!</h2>
+                <p style="font-size:1.2rem; margin-bottom:20px;">Điểm số của bạn: <strong>${score} / ${quizQuestions.length}</strong></p>
+                <button class="btn-action" onclick="qIdx=0; score=0; renderQuiz();">🔄 Chơi lại từ đầu</button>
+            </div>
+        `;
+        return;
+    }
+
+    const item = quizQuestions[qIdx];
+    stage.innerHTML = `
+        <div style="display:flex; justify-content:space-between; margin-bottom:16px; font-weight:600; color:var(--text-muted);">
+            <span>Câu hỏi ${qIdx + 1} / ${quizQuestions.length}</span>
+            <span>Điểm: ${score}</span>
+        </div>
+        <h3 class="hanzi" style="font-size:1.35rem; margin-bottom:14px;">${item.q}</h3>
+        <div class="quiz-options">
+            ${item.opts.map((opt, i) => `
+                <button class="quiz-opt hanzi" onclick="checkQuiz(${i}, this)">${opt}</button>
+            `).join('')}
+        </div>
+        <div id="quizFeedback" style="margin-top:18px; display:none; padding:14px; border-radius:10px; background:#f8fafc;"></div>
+    `;
+}
+
+function checkQuiz(selected, btn) {
+    const item = quizQuestions[qIdx];
+    const buttons = document.querySelectorAll('.quiz-opt');
+    buttons.forEach(b => b.disabled = true);
+
+    const fb = document.getElementById('quizFeedback');
+    fb.style.display = 'block';
+
+    if (selected === item.ans) {
+        btn.classList.add('correct');
+        score++;
+        fb.innerHTML = `<strong style="color:var(--success);">✅ Chính xác!</strong> ${item.exp} <br><button class="btn-action" style="margin-top:10px;" onclick="qIdx++; renderQuiz();">Câu tiếp theo ➡️</button>`;
+    } else {
+        btn.classList.add('wrong');
+        buttons[item.ans].classList.add('correct');
+        fb.innerHTML = `<strong style="color:#ef4444;">❌ Chưa đúng rồi!</strong> ${item.exp} <br><button class="btn-action" style="margin-top:10px;" onclick="qIdx++; renderQuiz();">Câu tiếp theo ➡️</button>`;
+    }
+}
+
+// 3. Matching Game
+let selectedTiles = [];
+let matchedPairs = 0;
+
+function renderMatchGame() {
+    selectedTiles = [];
+    matchedPairs = 0;
+    const shuffled = [...vocabData].sort(() => 0.5 - Math.random()).slice(0, 6);
+    let tiles = [];
+    shuffled.forEach(item => {
+        tiles.push({ id: item.id, text: item.hanzi, sub: item.pinyin, type: 'cn' });
+        tiles.push({ id: item.id, text: item.meaning, sub: '', type: 'vi' });
+    });
+    tiles.sort(() => 0.5 - Math.random());
+
+    const stage = document.getElementById('gameStage');
+    stage.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <span style="font-weight:600; color:var(--text-muted);">Chọn 1 thẻ tiếng Trung và 1 thẻ nghĩa tiếng Việt tương ứng:</span>
+            <button class="btn-action btn-outline" onclick="renderMatchGame()">🔄 Đổi bộ từ mới</button>
+        </div>
+        <div class="match-grid">
+            ${tiles.map((t, idx) => `
+                <div class="match-tile" data-id="${t.id}" data-type="${t.type}" onclick="handleTileClick(this)">
+                    <span class="${t.type === 'cn' ? 'hanzi' : ''}" style="font-size:${t.type === 'cn' ? '1.35rem' : '0.92rem'};">${t.text}</span>
+                    ${t.sub ? `<span style="font-size:0.8rem; color:var(--secondary);">${t.sub}</span>` : ''}
+                </div>
+            `).join('')}
+        </div>
+    `;
+}
+
+function handleTileClick(tile) {
+    if (tile.classList.contains('matched') || tile.classList.contains('selected')) return;
+    if (selectedTiles.length >= 2) return;
+
+    tile.classList.add('selected');
+    selectedTiles.push(tile);
+
+    if (selectedTiles.length === 2) {
+        const [t1, t2] = selectedTiles;
+        if (t1.dataset.id === t2.dataset.id && t1.dataset.type !== t2.dataset.type) {
+            setTimeout(() => {
+                t1.classList.remove('selected');
+                t2.classList.remove('selected');
+                t1.classList.add('matched');
+                t2.classList.add('matched');
+                selectedTiles = [];
+                matchedPairs++;
+                if (matchedPairs === 6) {
+                    setTimeout(() => alert("🎉 Tuyệt vời! Bạn đã nối đúng toàn bộ 6 cặp từ!"), 200);
+                }
+            }, 300);
+        } else {
+            t1.classList.add('shake');
+            t2.classList.add('shake');
+            setTimeout(() => {
+                t1.classList.remove('selected', 'shake');
+                t2.classList.remove('selected', 'shake');
+                selectedTiles = [];
+            }, 450);
+        }
+    }
+}
+
+// Khởi tạo trang
+initVocab();
+renderGame();
+</script>
+</body>
+</html>
